@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smartliner Amazon Vendor Returns KPI Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-100 p-6">
+    <div class="max-w-7xl mx-auto">
+        <h1 class="text-3xl font-bold text-center mb-8">Amazon Vendor Returns KPI Dashboard (Oct 12-18, 2025)</h1>
+        
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                <h2 class="text-xl font-semibold mb-2">Total Returns</h2>
+                <p class="text-4xl font-bold text-blue-600">82</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                <h2 class="text-xl font-semibold mb-2">Total Refunded</h2>
+                <p class="text-4xl font-bold text-red-600">$8,509.46</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                <h2 class="text-xl font-semibold mb-2">Average Refunded</h2>
+                <p class="text-4xl font-bold text-green-600">$103.77</p>
+            </div>
+        </div>
+        
+        <!-- Charts Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Status Pie Chart -->
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h2 class="text-xl font-semibold mb-4 text-center">Status Distribution</h2>
+                <canvas id="statusChart"></canvas>
+            </div>
+            
+            <!-- Reasons Pie Chart -->
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h2 class="text-xl font-semibold mb-4 text-center">Return Reasons</h2>
+                <canvas id="reasonsChart"></canvas>
+            </div>
+            
+            <!-- Condition Bar Chart -->
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h2 class="text-xl font-semibold mb-4 text-center">Component Conditions</h2>
+                <canvas id="conditionsChart"></canvas>
+            </div>
+            
+            <!-- Daily Returns Line Chart -->
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h2 class="text-xl font-semibold mb-4 text-center">Daily Returns Trend</h2>
+                <canvas id="dailyChart"></canvas>
+            </div>
+            
+            <!-- Top SKUs Bar Chart -->
+            <div class="bg-white p-6 rounded-lg shadow-md md:col-span-2">
+                <h2 class="text-xl font-semibold mb-4 text-center">Top SKUs by Return Count</h2>
+                <canvas id="skusChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Status Pie
+        new Chart(document.getElementById('statusChart'), {
+            type: 'pie',
+            data: {
+                labels: ['Complete', 'Wrong Part', 'Wrong Product'],
+                datasets: [{ data: [64, 15, 3], backgroundColor: ['#3B82F6', '#EF4444', '#F59E0B'] }]
+            },
+            options: { responsive: true }
+        });
+
+        // Reasons Pie
+        new Chart(document.getElementById('reasonsChart'), {
+            type: 'pie',
+            data: {
+                labels: ['Carrier damaged', 'Customer damaged', 'Defective', 'Vendor damaged', 'Warehouse damaged'],
+                datasets: [{ data: [5, 65, 3, 2, 7], backgroundColor: ['#10B981', '#EF4444', '#F59E0B', '#8B5CF6', '#6B7280'] }]
+            },
+            options: { responsive: true }
+        });
+
+        // Conditions Bar
+        new Chart(document.getElementById('conditionsChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Good', 'Damaged', 'Missing'],
+                datasets: [{ label: 'Count', data: [135, 6, 5], backgroundColor: '#3B82F6' }]
+            },
+            options: { responsive: true, scales: { y: { beginAtZero: true } } }
+        });
+
+        // Daily Returns Line
+        new Chart(document.getElementById('dailyChart'), {
+            type: 'line',
+            data: {
+                labels: ['2025-10-13', '2025-10-14', '2025-10-15', '2025-10-16', '2025-10-17'],
+                datasets: [{ label: 'Returns', data: [9, 21, 4, 11, 37], borderColor: '#EF4444', fill: false }]
+            },
+            options: { responsive: true, scales: { y: { beginAtZero: true } } }
+        });
+
+        // Top SKUs Bar
+        new Chart(document.getElementById('skusChart'), {
+            type: 'bar',
+            data: {
+                labels: ['SA0313/B0313', 'SA0098/B0098', 'SA0123/B0123/D0123', 'SD0559', 'SA0328', 'SA0742/B0742', 'SA0703/B0703/D0721', 'SA0703', 'SA0701/B0701', 'SA0617/B0617'],
+                datasets: [{ label: 'Return Count', data: [2, 2, 2, 2, 2, 1, 1, 1, 1, 1], backgroundColor: '#10B981' }]
+            },
+            options: { responsive: true, scales: { y: { beginAtZero: true } } }
+        });
+    </script>
+</body>
+</html>
